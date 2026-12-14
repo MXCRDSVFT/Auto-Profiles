@@ -67,7 +67,9 @@ public class MainActivity extends AppCompatActivity {
         initProfileManager();
 
         // The foreground monitor posts a notification whenever the master switch is ON, regardless of which rule types exist, so this one is always asked at launch.
-        ensureNotificationPermission(this::ensurePermissionsForExistingRules);
+        if (ProfileSwitcher.isMasterEnabled(this)) {
+            ensureNotificationPermission(this::ensurePermissionsForExistingRules);
+        }
 
         // Initialize the RecyclerView for displaying saved rules
         setupRecyclerView();
@@ -86,7 +88,7 @@ public class MainActivity extends AppCompatActivity {
     protected void onResume() {
         super.onResume();
         loadRulesFromDatabase();
-        registerAllAlarms();
+        if (ProfileSwitcher.isMasterEnabled(this)) registerAllAlarms();
 
         // Continue a flow that sent the user to a Settings screen.
         if (pendingResumeAction != null) {
@@ -294,6 +296,7 @@ public class MainActivity extends AppCompatActivity {
             // Bring the background monitor (and its notification) in line with the switch
             updateMonitorService(isChecked);
             if (isChecked) {
+                ensureNotificationPermission(this::ensurePermissionsForExistingRules);
                 registerAllAlarms();
                 Toast.makeText(this, R.string.app_enabled, Toast.LENGTH_SHORT).show();
             } else {
