@@ -66,7 +66,7 @@ public class MainActivity extends AppCompatActivity {
         // Initialize the LineageOS Profile Manager via reflection
         initProfileManager();
 
-        // The foreground monitor posts a notification whenever the master switch is ON, regardless of which rule types exist, so this one is always asked at launch.
+        // Ask for monitoring notifications and existing-rule permissions only after explicit master-switch opt-in.
         if (ProfileSwitcher.isMasterEnabled(this)) {
             ensureNotificationPermission(this::ensurePermissionsForExistingRules);
         }
