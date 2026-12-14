@@ -24,7 +24,7 @@ public final class ProfileSwitcher {
     /** Soft kill switch: when false the whole app is inert (no alarms, no switching). */
     public static boolean isMasterEnabled(Context context) {
         return context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
-                .getBoolean(MASTER_ENABLED_KEY, true);
+                .getBoolean(MASTER_ENABLED_KEY, false);
     }
 
     public static void setMasterEnabled(Context context, boolean enabled) {
